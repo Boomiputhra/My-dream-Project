@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Namma Ramnad – Local Services at Your Doorstep</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Hind:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --blue-deep: #0a2a5e;
+      --blue-mid: #1458b8;
+      --blue-bright: #2178f0;
+      --blue-light: #e8f1fd;
+      --blue-pale: #f0f6ff;
+      --white: #ffffff;
+      --text-dark: #0d1f3c;
+      --text-mid: #3a5278;
+      --text-light: #7a93b8;
+      --accent: #f5a623;
+      --accent2: #e63946;
+      --shadow: 0 4px 24px rgba(20,88,184,0.13);
+      --shadow-lg: 0 12px 40px rgba(10,42,94,0.18);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Hind', sans-serif;
+      background: var(--white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,42,94,0.97);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw; height: 68px;
+      box-shadow: 0 2px 20px rgba(10,42,94,0.25);
+    }
+    .nav-logo {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.55rem; font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      color: rgba(255,255,255,0.82); text-decoration: none;
+      font-size: 0.95rem; font-weight: 500; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--accent); color: var(--blue-deep);
+      border: none; padding: 9px 22px; border-radius: 50px;
+      font-family: 'Baloo 2', cursive; font-size: 0.95rem; font-weight: 700;
+      cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+      text-decoration: none;
+    }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(245,166,35,0.4); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-mid) 55%, #1a6fd4 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 100px 5vw 60px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-badge {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff; font-size: 0.82rem; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 6px 18px; border-radius: 50px;
+      margin-bottom: 1.4rem; display: inline-block;
+      animation: fadeDown 0.7s ease both;
+    }
+    .hero h1 {
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 800; color: var(--white);
+      line-height: 1.12; margin-bottom: 0.5rem;
+      animation: fadeDown 0.8s 0.1s ease both;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: rgba(255,255,255,0.78);
+      max-width: 560px; line-height: 1.6;
+      margin: 0.8rem auto 2.2rem;
+      animation: fadeDown 0.8s 0.2s ease both;
+    }
+    .hero-btns {
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+      animation: fadeDown 0.8s 0.3s ease both;
+    }
+    .btn-primary {
+      background: var(--accent); color: var(--blue-deep);
+      border: none; padding: 14px 34px; border-radius: 50px;
+      font-family: 'Baloo 2', cursive; font-size: 1.05rem; font-weight: 700;
+      cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-block;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(245,166,35,0.45); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      border: 2px solid rgba(255,255,255,0.5);
+      padding: 12px 32px; border-radius: 50px;
+      font-family: 'Baloo 2', cursive; font-size: 1.05rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-block;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 3.5rem; flex-wrap: wrap; justify-content: center;
+      animation: fadeDown 0.8s 0.4s ease both;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Baloo 2', cursive; font-size: 2rem; font-weight: 800;
+      color: var(--accent);
+    }
+    .stat-label { color: rgba(255,255,255,0.65); font-size: 0.85rem; }
+
+    /* ── SEARCH ── */
+    .search-section {
+      background: var(--white);
+      padding: 2.5rem 5vw;
+      display: flex; justify-content: center;
+      box-shadow: 0 4px 20px rgba(10,42,94,0.08);
+    }
+    .search-box {
+      display: flex; gap: 0; max-width: 680px; width: 100%;
+      background: var(--blue-pale);
+      border: 2px solid var(--blue-light);
+      border-radius: 50px; overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .search-box:focus-within { border-color: var(--blue-bright); box-shadow: 0 0 0 4px rgba(33,120,240,0.12); }
+    .search-box input {
+      flex: 1; border: none; background: transparent;
+      padding: 14px 20px; font-family: 'Hind', sans-serif;
+      font-size: 1rem; color: var(--text-dark); outline: none;
+    }
+    .search-box input::placeholder { color: var(--text-light); }
+    .search-box button {
+      background: var(--blue-mid); color: #fff; border: none;
+      padding: 12px 28px; font-family: 'Baloo 2', cursive;
+      font-size: 1rem; font-weight: 700; cursor: pointer;
+      border-radius: 0 50px 50px 0; transition: background 0.2s;
+    }
+    .search-box button:hover { background: var(--blue-bright); }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 5rem 5vw; }
+    .section-tag {
+      display: inline-block;
+      background: var(--blue-light); color: var(--blue-mid);
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; padding: 5px 14px; border-radius: 50px;
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 800;
+      color: var(--blue-deep); line-height: 1.2;
+    }
+    .section-title span { color: var(--blue-bright); }
+    .section-sub {
+      color: var(--text-mid); font-size: 1.05rem;
+      max-width: 520px; line-height: 1.65; margin-top: 0.5rem;
+    }
+
+    /* ── SERVICES ── */
+    .services-section { background: var(--blue-pale); }
+    .services-header { text-align: center; margin-bottom: 3rem; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 1.2rem; max-width: 1100px; margin: 0 auto;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: 18px; padding: 1.8rem 1.2rem 1.4rem;
+      text-align: center; cursor: pointer;
+      transition: all 0.25s; border: 2px solid transparent;
+      box-shadow: 0 2px 12px rgba(20,88,184,0.07);
+    }
+    .service-card:hover {
+      border-color: var(--blue-bright);
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+    .service-icon {
+      font-size: 2.4rem; margin-bottom: 0.7rem;
+      display: block;
+    }
+    .service-name {
+      font-family: 'Baloo 2', cursive;
+      font-size: 0.95rem; font-weight: 700;
+      color: var(--blue-deep);
+    }
+    .service-count {
+      font-size: 0.78rem; color: var(--text-light);
+      margin-top: 3px;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how-section { background: var(--white); }
+    .how-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem; margin-top: 3rem; max-width: 1000px;
+    }
+    .how-card {
+      background: var(--blue-pale);
+      border-radius: 20px; padding: 2rem 1.5rem;
+      position: relative; border: 2px solid var(--blue-light);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .how-card:hover { border-color: var(--blue-bright); box-shadow: var(--shadow); }
+    .how-num {
+      font-family: 'Baloo 2', cursive; font-size: 3rem; font-weight: 800;
+      color: var(--blue-light); line-height: 1;
+      position: absolute; top: 1rem; right: 1.2rem;
+    }
+    .how-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .how-title {
+      font-family: 'Baloo 2', cursive; font-size: 1.1rem; font-weight: 700;
+      color: var(--blue-deep); margin-bottom: 0.4rem;
+    }
+    .how-desc { font-size: 0.92rem; color: var(--text-mid); line-height: 1.6; }
+
+    /* ── FEATURED PROVIDERS ── */
+    .providers-section { background: var(--blue-pale); }
+    .providers-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem; margin-top: 2.5rem; max-width: 1100px;
+    }
+    .provider-card {
+      background: var(--white); border-radius: 20px;
+      padding: 1.5rem; display: flex; gap: 1rem; align-items: flex-start;
+      box-shadow: var(--shadow); transition: transform 0.2s, box-shadow 0.2s;
+      border: 2px solid transparent;
+    }
+    .provider-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--blue-bright); }
+    .provider-avatar {
+      width: 56px; height: 56px; border-radius: 14px;
+      background: var(--blue-light); display: flex; align-items: center;
+      justify-content: center; font-size: 1.8rem; flex-shrink: 0;
+    }
+    .provider-name {
+      font-family: 'Baloo 2', cursive; font-weight: 700;
+      font-size: 1rem; color: var(--blue-deep);
+    }
+    .provider-trade {
+      font-size: 0.83rem; color: var(--blue-bright); font-weight: 600;
+      background: var(--blue-light); padding: 2px 10px; border-radius: 20px;
+      display: inline-block; margin: 3px 0 5px;
+    }
+    .provider-meta { font-size: 0.82rem; color: var(--text-mid); }
+    .stars { color: var(--accent); font-size: 0.88rem; }
+    .provider-actions { display: flex; gap: 0.5rem; margin-top: 0.7rem; }
+    .btn-call {
+      background: var(--blue-mid); color: #fff; border: none;
+      padding: 7px 16px; border-radius: 50px; font-size: 0.82rem;
+      font-weight: 600; cursor: pointer; transition: background 0.2s;
+    }
+    .btn-call:hover { background: var(--blue-bright); }
+    .btn-book {
+      background: var(--blue-light); color: var(--blue-mid); border: none;
+      padding: 7px 16px; border-radius: 50px; font-size: 0.82rem;
+      font-weight: 600; cursor: pointer; transition: background 0.2s;
+    }
+    .btn-book:hover { background: #d0e4fc; }
+
+    /* ── BOOKING SECTION ── */
+    .booking-section {
+      background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
+      padding: 5rem 5vw;
+    }
+    .booking-inner {
+      max-width: 700px; margin: 0 auto; text-align: center;
+    }
+    .booking-inner .section-tag { background: rgba(255,255,255,0.15); color: #fff; }
+    .booking-inner .section-title { color: #fff; }
+    .booking-inner .section-title span { color: var(--accent); }
+    .booking-inner .section-sub { color: rgba(255,255,255,0.7); margin: 0 auto 2.5rem; }
+    .booking-form {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 24px; padding: 2.2rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label {
+      font-size: 0.82rem; font-weight: 600; color: rgba(255,255,255,0.75);
+      text-transform: uppercase; letter-spacing: 0.8px;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px; padding: 11px 14px;
+      color: #fff; font-family: 'Hind', sans-serif; font-size: 0.95rem;
+      outline: none; transition: border-color 0.2s;
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.4); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--accent);
+    }
+    .form-group select option { background: var(--blue-deep); }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .btn-submit {
+      grid-column: 1 / -1; background: var(--accent); color: var(--blue-deep);
+      border: none; padding: 14px; border-radius: 50px;
+      font-family: 'Baloo 2', cursive; font-size: 1.1rem; font-weight: 800;
+      cursor: pointer; transition: all 0.2s; margin-top: 0.5rem;
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(245,166,35,0.5); }
+
+    /* ── WHY US ── */
+    .why-section { background: var(--white); }
+    .why-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem; margin-top: 2.5rem;
+    }
+    .why-card {
+      padding: 1.8rem 1.4rem;
+      border-radius: 18px; border: 2px solid var(--blue-light);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .why-card:hover { border-color: var(--blue-bright); box-shadow: var(--shadow); }
+    .why-icon { font-size: 2.2rem; margin-bottom: 0.8rem; }
+    .why-title { font-family: 'Baloo 2', cursive; font-size: 1.05rem; font-weight: 700; color: var(--blue-deep); margin-bottom: 0.4rem; }
+    .why-desc { font-size: 0.9rem; color: var(--text-mid); line-height: 1.6; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--blue-deep);
+      color: rgba(255,255,255,0.7);
+      padding: 3rem 5vw 1.5rem;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr;
+      gap: 2.5rem; margin-bottom: 2.5rem;
+    }
+    .footer-logo {
+      font-family: 'Baloo 2', cursive; font-size: 1.5rem; font-weight: 800;
+      color: #fff; margin-bottom: 0.7rem;
+    }
+    .footer-logo span { color: var(--accent); }
+    .footer-desc { font-size: 0.9rem; line-height: 1.65; max-width: 280px; }
+    .footer-heading {
+      font-family: 'Baloo 2', cursive; font-size: 1rem; font-weight: 700;
+      color: #fff; margin-bottom: 1rem;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-links a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1.2rem; text-align: center; font-size: 0.82rem;
+    }
+    .whatsapp-float {
+      position: fixed; bottom: 24px; right: 24px; z-index: 200;
+      background: #25d366; color: #fff;
+      width: 56px; height: 56px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; box-shadow: 0 6px 20px rgba(37,211,102,0.45);
+      text-decoration: none; transition: transform 0.2s;
+    }
+    .whatsapp-float:hover { transform: scale(1.1); }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 300;
+      background: rgba(10,42,94,0.7); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background: var(--white); border-radius: 24px;
+      padding: 2.2rem; max-width: 420px; width: 100%;
+      position: relative; animation: popIn 0.3s ease;
+    }
+    .modal-close {
+      position: absolute; top: 1rem; right: 1.2rem;
+      background: none; border: none; font-size: 1.4rem;
+      cursor: pointer; color: var(--text-mid);
+    }
+    .modal-title { font-family: 'Baloo 2', cursive; font-size: 1.4rem; font-weight: 800; color: var(--blue-deep); margin-bottom: 0.3rem; }
+    .modal-sub { font-size: 0.9rem; color: var(--text-mid); margin-bottom: 1.5rem; }
+    .modal-phone {
+      display: flex; align-items: center; gap: 0.8rem;
+      background: var(--blue-pale); border: 2px solid var(--blue-light);
+      border-radius: 14px; padding: 1rem 1.2rem; margin-bottom: 1rem;
+    }
+    .modal-phone-icon { font-size: 1.6rem; }
+    .modal-phone-num { font-family: 'Baloo 2', cursive; font-size: 1.2rem; font-weight: 700; color: var(--blue-deep); }
+    .modal-phone-label { font-size: 0.8rem; color: var(--text-mid); }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .booking-form { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">நம்ம <span>Ramnad</span></div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#how">How It Works</a>
+    <a href="#providers">Providers</a>
+    <a href="#booking">Book Now</a>
+  </div>
+  <a href="#booking" class="nav-cta">Book a Service</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🏘️ Serving Ramanathapuram</div>
+  <h1>Your Town's <span>Trusted</span><br/>Service Partner</h1>
+  <p class="hero-sub">From electricians to event managers — find verified, reliable local professionals in Ramanathapuram at your fingertips.</p>
+  <div class="hero-btns">
+    <a href="#services" class="btn-primary">Explore Services</a>
+    <a href="#booking" class="btn-outline">Book Appointment</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Service Categories</div></div>
+    <div class="stat"><div class="stat-num">200+</div><div class="stat-label">Local Providers</div></div>
+    <div class="stat"><div class="stat-num">1000+</div><div class="stat-label">Happy Customers</div></div>
+    <div class="stat"><div class="stat-num">⭐ 4.8</div><div class="stat-label">Average Rating</div></div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<div class="search-section">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search for electrician, plumber, AC repair…" />
+    <button onclick="handleSearch()">Search</button>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="services-header">
+    <div class="section-tag">What We Offer</div>
+    <div class="section-title">All Services <span>Under One Roof</span></div>
+    <p class="section-sub" style="margin:0.5rem auto 0;max-width:480px;">Every service your home or business needs, provided by trusted local experts from Ramanathapuram.</p>
+  </div>
+  <div class="services-grid" id="servicesGrid">
+    <!-- Injected by JS -->
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="section-tag">Simple Process</div>
+  <div class="section-title">How <span>Namma Ramnad</span> Works</div>
+  <div class="how-grid">
+    <div class="how-card"><div class="how-num">01</div><div class="how-icon">🔍</div><div class="how-title">Browse & Search</div><div class="how-desc">Find the service you need from our wide range of categories.</div></div>
+    <div class="how-card"><div class="how-num">02</div><div class="how-icon">👤</div><div class="how-title">Choose a Provider</div><div class="how-desc">View profiles, ratings and reviews of verified local professionals.</div></div>
+    <div class="how-card"><div class="how-num">03</div><div class="how-icon">📅</div><div class="how-title">Book Appointment</div><div class="how-desc">Pick your preferred date and time. We'll confirm within minutes.</div></div>
+    <div class="how-card"><div class="how-num">04</div><div class="how-icon">✅</div><div class="how-title">Get It Done</div><div class="how-desc">The professional arrives and completes the job. Rate their service!</div></div>
+  </div>
+</section>
+
+<!-- FEATURED PROVIDERS -->
+<section class="providers-section" id="providers">
+  <div class="section-tag">Top Rated</div>
+  <div class="section-title">Featured <span>Providers</span></div>
+  <div class="providers-grid" id="providersGrid">
+    <!-- Injected by JS -->
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking-section" id="booking">
+  <div class="booking-inner">
+    <div class="section-tag">Quick Booking</div>
+    <div class="section-title">Book a <span>Service</span> Now</div>
+    <p class="section-sub">Fill in your details and we'll connect you with the right professional within the hour.</p>
+    <div class="booking-form">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Enter your name" id="bookName"/>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91 XXXXX XXXXX" id="bookPhone"/>
+      </div>
+      <div class="form-group">
+        <label>Service Needed</label>
+        <select id="bookService">
+          <option value="">Select a service…</option>
+          <option>Electrician</option>
+          <option>Plumber</option>
+          <option>AC Repair</option>
+          <option>Carpenter</option>
+          <option>Painter</option>
+          <option>House Cleaning</option>
+          <option>Auto Repair</option>
+          <option>Computer Repair</option>
+          <option>Event Management</option>
+          <option>Catering</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Preferred Date</label>
+        <input type="date" id="bookDate"/>
+      </div>
+      <div class="form-group full">
+        <label>Address / Details</label>
+        <textarea placeholder="Your address in Ramanathapuram…" id="bookAddress"></textarea>
+      </div>
+      <button class="btn-submit" onclick="submitBooking()">📲 Confirm Booking</button>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section">
+  <div class="section-tag">Why Choose Us</div>
+  <div class="section-title">The <span>Namma Ramnad</span> Promise</div>
+  <div class="why-grid">
+    <div class="why-card"><div class="why-icon">✅</div><div class="why-title">Verified Professionals</div><div class="why-desc">Every provider is background-checked and verified before listing.</div></div>
+    <div class="why-card"><div class="why-icon">⚡</div><div class="why-title">Fast Response</div><div class="why-desc">Get connected with a professional within 60 minutes of booking.</div></div>
+    <div class="why-card"><div class="why-icon">💯</div><div class="why-title">Quality Guaranteed</div><div class="why-desc">Not satisfied? We'll re-do the job or give you a full refund.</div></div>
+    <div class="why-card"><div class="why-icon">🤝</div><div class="why-title">Local & Trusted</div><div class="why-desc">100% local professionals from Ramanathapuram who know the area.</div></div>
+    <div class="why-card"><div class="why-icon">💬</div><div class="why-title">Tamil Support</div><div class="why-desc">Customer support available in Tamil — easy and comfortable for all.</div></div>
+    <div class="why-card"><div class="why-icon">📱</div><div class="why-title">Easy Booking</div><div class="why-desc">Book via our website or WhatsApp — no complicated apps needed.</div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">நம்ம <span>Ramnad</span></div>
+      <p class="footer-desc">Ramanathapuram's one-stop platform for trusted local services. Connecting residents with skilled professionals since 2024.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#services">All Services</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#providers">Our Providers</a></li>
+        <li><a href="#booking">Book Now</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Contact Us</div>
+      <ul class="footer-links">
+        <li><a href="#">📞 +91 98765 43210</a></li>
+        <li><a href="#">💬 WhatsApp Us</a></li>
+        <li><a href="#">📧 hello@nammaramnad.in</a></li>
+        <li><a href="#">📍 Ramanathapuram, TN</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2024 Namma Ramnad. Made with ❤️ in Ramanathapuram, Tamil Nadu.</div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="whatsapp-float" href="https://wa.me/919876543210" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title" id="modalTitle">Provider Name</div>
+    <div class="modal-sub" id="modalSub">Service · ⭐ 4.9</div>
+    <div class="modal-phone">
+      <div class="modal-phone-icon">📞</div>
+      <div>
+        <div class="modal-phone-label">Contact Number</div>
+        <div class="modal-phone-num" id="modalPhone">+91 98765 XXXXX</div>
+      </div>
+    </div>
+    <button class="btn-submit" style="width:100%;margin-top:0.5rem;" onclick="closeModal()">📅 Book This Provider</button>
+  </div>
+</div>
+
+<script>
+  const services = [
+    { icon: '⚡', name: 'Electrician', count: '18 providers' },
+    { icon: '🔧', name: 'Plumber', count: '14 providers' },
+    { icon: '❄️', name: 'AC Repair', count: '11 providers' },
+    { icon: '🪚', name: 'Carpenter', count: '9 providers' },
+    { icon: '🎨', name: 'Painter', count: '8 providers' },
+    { icon: '🧹', name: 'House Cleaning', count: '12 providers' },
+    { icon: '🚗', name: 'Auto Repair', count: '15 providers' },
+    { icon: '💻', name: 'Computer Repair', count: '7 providers' },
+    { icon: '🎉', name: 'Event Management', count: '6 providers' },
+    { icon: '🍽️', name: 'Catering', count: '10 providers' },
+    { icon: '📷', name: 'Photography', count: '8 providers' },
+    { icon: '🌿', name: 'Pest Control', count: '5 providers' },
+    { icon: '🏠', name: 'Interior Design', count: '4 providers' },
+    { icon: '🔒', name: 'Security Systems', count: '5 providers' },
+    { icon: '🚰', name: 'Water Purifier', count: '6 providers' },
+    { icon: '📦', name: 'Movers & Packers', count: '5 providers' },
+  ];
+
+  const providers = [
+    { icon: '⚡', name: 'Kumar Electricals', trade: 'Electrician', rating: '4.9', jobs: '245 jobs done', phone: '+91 94431 12345' },
+    { icon: '🔧', name: 'Rajan Plumbing', trade: 'Plumber', rating: '4.8', jobs: '182 jobs done', phone: '+91 98421 67890' },
+    { icon: '❄️', name: 'Cool Air Services', trade: 'AC Repair', rating: '4.9', jobs: '310 jobs done', phone: '+91 95001 23456' },
+    { icon: '🎉', name: 'Ramnad Events', trade: 'Event Management', rating: '4.7', jobs: '98 events done', phone: '+91 90034 56789' },
+    { icon: '🍽️', name: 'Pandian Caterers', trade: 'Catering', rating: '4.8', jobs: '140 events done', phone: '+91 87654 32109' },
+    { icon: '🚗', name: 'Selvam Auto Works', trade: 'Auto Repair', rating: '4.7', jobs: '205 jobs done', phone: '+91 99445 78901' },
+  ];
+
+  // Render services
+  const grid = document.getElementById('servicesGrid');
+  services.forEach(s => {
+    grid.innerHTML += `
+      <div class="service-card" onclick="scrollToBooking('${s.name}')">
+        <span class="service-icon">${s.icon}</span>
+        <div class="service-name">${s.name}</div>
+        <div class="service-count">${s.count}</div>
+      </div>`;
+  });
+
+  // Render providers
+  const pGrid = document.getElementById('providersGrid');
+  providers.forEach(p => {
+    pGrid.innerHTML += `
+      <div class="provider-card">
+        <div class="provider-avatar">${p.icon}</div>
+        <div>
+          <div class="provider-name">${p.name}</div>
+          <div class="provider-trade">${p.trade}</div>
+          <div class="provider-meta"><span class="stars">★★★★★</span> ${p.rating} · ${p.jobs}</div>
+          <div class="provider-actions">
+            <button class="btn-call" onclick="showModal('${p.name}','${p.trade} · ⭐ ${p.rating}','${p.phone}')">📞 Call</button>
+            <button class="btn-book" onclick="scrollToBooking('${p.trade}')">📅 Book</button>
+          </div>
+        </div>
+      </div>`;
+  });
+
+  function scrollToBooking(service) {
+    document.getElementById('bookService').value = service;
+    document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function showModal(name, sub, phone) {
+    document.getElementById('modalTitle').textContent = name;
+    document.getElementById('modalSub').textContent = sub;
+    document.getElementById('modalPhone').textContent = phone;
+    document.getElementById('modal').classList.add('active');
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('active');
+  }
+
+  function handleSearch() {
+    const val = document.getElementById('searchInput').value.toLowerCase();
+    if (!val) return;
+    document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function submitBooking() {
+    const name = document.getElementById('bookName').value;
+    const phone = document.getElementById('bookPhone').value;
+    const service = document.getElementById('bookService').value;
+    if (!name || !phone || !service) {
+      alert('Please fill in your name, phone number, and select a service.');
+      return;
+    }
+    alert(`✅ Booking confirmed!\n\nThank you ${name}!\nWe'll call you at ${phone} shortly to confirm your ${service} booking.\n\nNamma Ramnad 🙏`);
+    document.getElementById('bookName').value = '';
+    document.getElementById('bookPhone').value = '';
+    document.getElementById('bookService').value = '';
+    document.getElementById('bookDate').value = '';
+    document.getElementById('bookAddress').value = '';
+  }
+
+  document.getElementById('modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+</script>
+</body>
+</html>
